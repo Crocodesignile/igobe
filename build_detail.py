@@ -83,7 +83,7 @@ def head(title, desc, current):
 </head>
 <body{' class="has-buybar"' if current in SCENTS else ''}>
 <header class="head">
-  <a class="head__logo" href="../" aria-label="IGOBE 메인으로">{LOGO}</a>
+  <a class="head__logo" href="../" aria-label="IGOBE 메인으로">{LOGO}<span class="head__latin t-ui" aria-hidden="true">IGOBE</span></a>
   <nav class="head__nav" aria-label="향">
     {nav}
     <a class="t-ui" href="../#shop">Shop</a>
@@ -243,7 +243,7 @@ def unknown_page():
       <p class="t-ui is-muted">Unreleased</p>
       <h1 class="t-display" id="name">UNKNOWN</h1>
       <p class="t-lead kr">아직 이름이 없는 하나.</p>
-      <p class="t-body-lg kr">세 파라오 곁에 함께 묻혀 있던 네 번째 유물입니다. 붕대 아래에서 아직 깨어나지 않았습니다. 곧 공개됩니다.</p>
+      <p class="t-body-lg kr">네 번째 향은 아직 붕대에 싸여 있습니다. 이름과 향은 곧 공개됩니다.</p>
     </div>
   </section>
 

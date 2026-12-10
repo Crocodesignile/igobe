@@ -87,7 +87,8 @@ body {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
-.head__logo { display: flex; align-items: center; min-height: 44px; }
+.head__logo { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+.head__latin { letter-spacing: .16em; white-space: nowrap; }
 .head__logo svg { height: 26px; width: auto; }
 .head__nav { display: flex; gap: clamp(16px, 2.4vw, 36px); }
 .head__nav a { display: inline-flex; align-items: center; min-height: 44px; transition: color .3s ease; }
