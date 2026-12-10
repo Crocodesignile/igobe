@@ -294,7 +294,15 @@
   }
   @media (hover: hover) and (pointer: fine) { .btn:hover { background: var(--ink); color: var(--bg); } }
 
-  .chapter__statement { margin-top: 24px; font-weight: 400; }
+  /* the scent name leads; the line under it reads as its caption (about a 4:1 step in size) */
+  .chapter__name { font-size: clamp(64px, 9.6vw, 144px); line-height: .92; letter-spacing: -.05em; }
+  .chapter__statement {
+    margin-top: clamp(20px, 2.4vw, 36px);
+    font-size: clamp(18px, 1.9vw, 28px);
+    line-height: 1.45;
+    letter-spacing: -.015em;
+    font-weight: 400;
+  }
   .word { display: inline-block; white-space: pre; }
 
   .specs__row {
@@ -414,7 +422,8 @@
   .hero__stage { grid-template-columns: minmax(0, 1fr); }
   /* phones: no large wordmark, only the small fixed one top-left */
   .hero__mark { display: none; }
-  .chapter__statement { font-size: clamp(22px, 6.9vw, 30px); }
+  .chapter__name { font-size: clamp(56px, 17vw, 80px); }
+  .chapter__statement { font-size: clamp(17px, 4.8vw, 20px); }
   .chapter__stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
   .chapter__copy { grid-area: 1 / 1; align-self: start; }
   .specs { grid-area: 3 / 1; justify-self: stretch; width: 100%; }
