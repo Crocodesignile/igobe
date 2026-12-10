@@ -197,9 +197,6 @@ body {
 .object__b { grid-column: 8 / 12; }
 .object__grid figure > div { aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink-08); }
 .object__grid img { width: 100%; height: 100%; object-fit: cover; }
-/* the case shot keeps its own proportion (portrait or landscape) */
-.object__grid .object__a > div { aspect-ratio: auto; }
-.object__grid .object__a img { height: auto; }
 .object__grid figcaption { margin-top: 12px; color: var(--ink-64); }
 .object__facts { grid-column: 8 / 13; border-top: 1px solid var(--ink-24); }
 
