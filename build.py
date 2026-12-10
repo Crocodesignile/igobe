@@ -21,6 +21,11 @@ def data_uri(path: pathlib.Path) -> str:
 
 html = (ROOT / "index.html").read_text()
 
+# the detail pages (tiye/ ...) are separate files on the web; the single-file bundle points the shop cards back at the chapters
+for k in ("hatshe", "akhen", "tiye"):
+    html = html.replace(f'href="{k}/"', f'href="#{k}"')
+html = html.replace('href="unknown/"', 'href="#shop"')
+
 # logo: inline SVG
 svg = (ROOT / "assets/logo.svg").read_text()
 svg = svg.replace("<svg ", '<svg aria-hidden="true" ', 1)

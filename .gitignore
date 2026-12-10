@@ -1,2 +1,9 @@
 .DS_Store
 .playwright-mcp/
+assets/shots/v2/
+assets/shots/v3/
+assets/shots/old/
+assets/shots/user/
+assets/shots/pkg/
+assets/shots/bg/
+assets/shots/tiye-case-user.*
