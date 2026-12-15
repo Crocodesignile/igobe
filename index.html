@@ -335,40 +335,6 @@
   @media (hover: hover) and (pointer: fine) { .card:hover .card__media img { scale: 1.03; } }
   .card__meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; }
 
-  /* form: why the case is an hourglass and what waits inside it; text left, the case in a hand on the right */
-  .form { margin-bottom: clamp(120px, 16vw, 240px); }
-  .form__head {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
-    column-gap: 24px;
-    align-items: end;
-    margin-bottom: 64px;
-  }
-  .form__title { margin-left: -.04em; --in-y: 24px; --in-blur: 14px; }
-  .form__lede { text-wrap: pretty; }
-  .form__body { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
-  .form__text { grid-column: 1 / 9; }
-  .form__statement { max-width: var(--measure-h1); margin-bottom: clamp(40px, 5vw, 72px); word-break: keep-all; }
-  .form__media { grid-column: 10 / 17; aspect-ratio: 1; overflow: hidden; background: var(--ink-08); }
-  .form__media img { width: 100%; height: 100%; object-fit: cover; }
-  .layers { list-style: none; margin: 0; padding: 0; }
-  .layers__row {
-    display: grid;
-    grid-template-columns: 3ch minmax(0, 2fr) minmax(0, 3fr);
-    column-gap: 16px;
-    padding: 14px 0;
-    border-top: 1px solid var(--ink-24);
-    &:last-child { border-bottom: 1px solid var(--ink-24); }
-  }
-  @media (max-width: 767px) {
-    .form__head { grid-template-columns: minmax(0, 1fr); row-gap: 24px; margin-bottom: 40px; }
-    .form__body { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
-    .form__text, .form__media { grid-column: auto; }
-    .form__media { order: -1; }
-    .layers__row { grid-template-columns: 3ch minmax(0, 1fr); row-gap: 2px; }
-    .layers__row span:last-child { grid-column: 2; }
-  }
-
   /* finds: three cases lie buried side by side, the middle one set lower; on hover (or once in view on touch)
      the sand clears from each mound outward and the name stands over the find */
   .finds { margin-bottom: clamp(120px, 16vw, 240px); }
@@ -635,24 +601,6 @@
   </section>
 
   <section class="shop" id="shop">
-    <div class="form" id="form">
-      <div class="form__head">
-        <h2 class="form__title t-display" data-reveal style="--i:0">Form</h2>
-        <p class="form__lede t-body-lg kr" data-reveal style="--i:1">IGOBE의 케이스는 두 겹입니다.<br>겉은 모래시계, 속은&nbsp;피라미드입니다.</p>
-      </div>
-      <div class="form__body">
-        <div class="form__text">
-          <p class="form__statement t-h1 kr" data-reveal style="--i:2">모래시계 케이스를 열면,<br>피라미드 안에 향수가 들어&nbsp;있습니다.</p>
-          <ol class="layers">
-            <li class="layers__row t-title" data-reveal style="--i:3"><span class="is-demoted">01</span><span>모래시계</span><span class="kr is-demoted">겉 케이스입니다. 모래시계는 시간을 뜻합니다.</span></li>
-            <li class="layers__row t-title" data-reveal style="--i:4"><span class="is-demoted">02</span><span>피라미드</span><span class="kr is-demoted">속 케이스입니다. 향수를 담고 받쳐 줍니다.</span></li>
-            <li class="layers__row t-title" data-reveal style="--i:5"><span class="is-demoted">03</span><span>고체 향수</span><span class="kr is-demoted">손끝으로 문질러 바릅니다.</span></li>
-            <li class="layers__row t-title" data-reveal style="--i:6"><span class="is-demoted">04</span><span>피부에 남는 향</span><span class="kr is-demoted">바른 자리에 향이 남습니다.</span></li>
-          </ol>
-        </div>
-        <div class="form__media" data-reveal style="--i:3"><img src="assets/still-akhen.jpg" alt="모델이 두 손으로 내민 AKHEN 모래시계 케이스. 두 삼각형이 맞물린 모래시계 모양이다." loading="lazy" width="1080" height="1080"></div>
-      </div>
-    </div>
     <div class="finds">
       <div class="finds__head">
         <h2 class="finds__title t-display" data-reveal style="--i:0">Finds</h2>
