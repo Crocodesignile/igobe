@@ -335,6 +335,36 @@
   @media (hover: hover) and (pointer: fine) { .card:hover .card__media img { scale: 1.03; } }
   .card__meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; }
 
+  /* footer: the jackal symbol, then the brand line, the scents and the site links */
+  .sfoot {
+    --fg: #fff;
+    --ink-64: color-mix(in srgb, var(--fg) 64%, transparent);
+    --ink-24: color-mix(in srgb, var(--fg) 24%, transparent);
+    position: relative;
+    background: #2a2520;
+    color: var(--fg);
+    padding: clamp(40px, 4.5vw, 64px) var(--pad-x) var(--pad-y);
+  }
+  .sfoot :focus-visible { outline-color: currentColor; }
+  /* the jackal symbol, filled with the footer's text colour */
+  .sfoot__mark { width: clamp(112px, 11vw, 160px); aspect-ratio: 922 / 523; margin: 0 0 clamp(24px, 2.6vw, 36px) -.5%; background: currentColor; -webkit-mask: url("assets/symbol-jackal.webp") center / contain no-repeat; mask: url("assets/symbol-jackal.webp") center / contain no-repeat; }
+  .sfoot__grid { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: start; }
+  .sfoot__lede { grid-column: 1 / 9; margin: 0; max-width: 420px; font-size: clamp(18px, 2vw, 24px); line-height: 1.45; letter-spacing: -.03em; }
+  .sfoot__nav { display: flex; flex-direction: column; align-items: flex-start; }
+  .sfoot__nav:nth-of-type(1) { grid-column: 11 / 14; }
+  .sfoot__nav:nth-of-type(2) { grid-column: 14 / 17; }
+  .sfoot__label { margin: 0 0 8px; color: var(--ink-64); }
+  .sfoot__nav a { display: inline-flex; align-items: center; min-height: 36px; transition: color .3s ease; }
+  .sfoot__base { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: clamp(32px, 3.5vw, 48px); padding-top: 8px; border-top: 1px solid var(--ink-24); color: var(--ink-64); }
+  .sfoot__base a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (hover: hover) and (pointer: fine) { .sfoot a:hover { color: var(--ink-64); } .sfoot__base a:hover { color: var(--fg); } }
+  @media (max-width: 767px) {
+    .sfoot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+    .sfoot__lede { grid-column: 1 / -1; }
+    .sfoot__nav:nth-of-type(1), .sfoot__nav:nth-of-type(2) { grid-column: auto; }
+    .sfoot__nav a { min-height: 44px; }
+  }
+
   /* finds: three cases lie buried side by side, the middle one set lower; on hover (or once in view on touch)
      the sand clears from each mound outward and the name stands over the find */
   .finds { margin-bottom: clamp(120px, 16vw, 240px); }
@@ -407,6 +437,8 @@
     --ink-24: rgb(74 46 24 / .32);
     --ink-08: rgb(74 46 24 / .1);
   }
+  /* over the dark footer the mark and the burger turn white and stop burning */
+  .on-dark :is(.chrome, .brand) { color: #fff; mix-blend-mode: normal; }
   .chrome .burger span { background: currentColor; }
   @media (hover: hover) and (pointer: fine) {
   }
@@ -670,10 +702,46 @@
       </a>
     </div>
   </section>
+
+<footer class="sfoot">
+  <div class="sfoot__mark" role="img" aria-label="IGOBE 자칼 심볼"></div>
+  <div class="sfoot__grid">
+    <p class="sfoot__lede kr">시간을 발굴하고, 감각을 깨우다.<br>조각형 고체 향수, IGOBE.</p>
+    <nav class="sfoot__nav t-title" aria-label="Scents">
+      <p class="sfoot__label t-small">Scents</p>
+      <a href="hatshe/">HATSHÉ</a>
+      <a href="akhen/">AKHEN</a>
+      <a href="tiye/">TIYE</a>
+      <a href="unknown/">UNKNOWN</a>
+    </nav>
+    <nav class="sfoot__nav t-title" aria-label="Site">
+      <p class="sfoot__label t-small">Site</p>
+      <a href="#top">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="mailto:hello@igobe.example">Contact</a>
+    </nav>
+  </div>
+  <div class="sfoot__base t-small">
+    <span>© 2026 IGOBE</span>
+    <a href="#top">맨 위로</a>
+  </div>
+</footer>
 </main>
 
 <script type="module">
 const root = document.documentElement
+
+// the fixed mark and burger sit on a 44px line at the top: when the dark footer slides under it, they turn white
+{
+  const sfoot = document.querySelector('.sfoot')
+  let fio
+  const watch = () => {
+    fio?.disconnect()
+    fio = new IntersectionObserver(([e]) => root.classList.toggle('on-dark', e.isIntersecting), { rootMargin: `-44px 0px -${Math.max(0, innerHeight - 45)}px 0px` })
+    fio.observe(sfoot)
+  }
+  if (sfoot && 'IntersectionObserver' in window) { watch(); addEventListener('resize', watch) }
+}
 const $ = (s, r = document) => r.querySelector(s)
 const $$ = (s, r = document) => [...r.querySelectorAll(s)]
 const clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v)
