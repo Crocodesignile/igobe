@@ -17,43 +17,46 @@ SCENTS = {
     "hatshe": {
         "name": "HATSHÉ",
         "kr": "하트셉수트",
-        "line": "사프란과 유향. 건조하고 단단합니다.",
+        "sub": "The Power of Silence",
+        "line": "시더우드와 베티버. 고요하고 단단합니다.",
         "price": "₩68,000",
         "colour": "노란빛",
         "story": [  # TEMP
             "하트셉수트는 스스로 파라오의 자리에 오른 여왕입니다. 파라오의 왕관과 수염을 갖추고 이십 년 넘게 이집트를 다스렸습니다.",
-            "HATSHÉ는 그 곧은 의지를 사프란의 따뜻한 쓴맛과 유향의 단단한 연기로 옮겼습니다. 화려하게 퍼지기보다, 가까이 다가와야 알 수 있는 향입니다.",
+            "HATSHÉ는 신전의 질서와 고요한 권위를 세이지의 마른 풀 내음, 시더우드와 베티버의 단단한 나무 향으로 옮겼습니다. 화려하게 퍼지기보다, 가까이 다가와야 알 수 있는 향입니다.",
         ],
-        "notes": [("Saffron, Pink pepper", "사프란, 핑크 페퍼"), ("Frankincense, Cedar", "유향, 시더"), ("Amber, Vetiver", "앰버, 베티버")],
+        "notes": [("Sage", "세이지"), ("Cedarwood", "시더우드"), ("Vetiver", "베티버")],
         "mood": ["권위", "강인함", "절제미"],
         "still": "still-hatshe.jpg",
     },
     "akhen": {
         "name": "AKHEN",
         "kr": "아케나텐",
-        "line": "블러드 오렌지와 몰약. 뜨겁고 밝습니다.",
+        "sub": "The Eternal Sun",
+        "line": "시트러스와 사프란. 뜨겁고 밝습니다.",
         "price": "₩68,000",
         "colour": "산호빛",
         "story": [  # TEMP
             "아케나텐은 수많은 신 대신 태양 원반 아텐 하나만을 섬긴 파라오입니다. 수도를 옮기고, 그림과 조각의 양식까지 바꿨습니다.",
-            "AKHEN은 그 뜨거운 개혁을 블러드 오렌지와 생강의 열기로 시작해, 몰약과 백단의 온기로 오래 남깁니다.",
+            "AKHEN은 태양의 빛과 열기를 시트러스의 밝은 첫 향으로 시작해, 사프란과 앰버의 온기로 오래 남깁니다.",
         ],
-        "notes": [("Blood orange, Ginger", "블러드 오렌지, 생강"), ("Myrrh, Neroli", "몰약, 네롤리"), ("Labdanum, Sandalwood", "랍다넘, 샌달우드")],
+        "notes": [("Citrus", "시트러스"), ("Saffron", "사프란"), ("Amber", "앰버")],
         "mood": ["태양", "신성함", "에너지"],
         "still": "still-akhen.jpg",
     },
     "tiye": {
         "name": "TIYE",
         "kr": "티예",
-        "line": "무화과 잎과 블루 로터스. 부드럽고 깊습니다.",
+        "sub": "The Grace of a Queen",
+        "line": "연꽃과 재스민. 화려하고 섬세합니다.",
         "price": "₩68,000",
         "colour": "청록빛",
         "story": [  # TEMP
             "티예는 아멘호테프 3세의 왕비이자, 이웃 나라 왕들이 직접 편지를 보낼 만큼 영향력이 컸던 인물입니다.",
-            "TIYE는 날개를 펼친 여신처럼 우아한 그녀를 떠올리며, 무화과 잎의 푸른 기운에서 블루 로터스와 아이리스의 부드러움으로 이어집니다.",
+            "TIYE는 달빛이 내려앉은 왕비의 정원을 떠올리며, 연꽃과 재스민의 꽃 향에서 부드러운 머스크로 이어집니다.",
         ],
-        "notes": [("Bergamot, Green fig", "베르가못, 그린 피그"), ("Blue lotus, Iris", "블루 로터스, 아이리스"), ("White musk, Papyrus", "화이트 머스크, 파피루스")],
-        "mood": ["우아함", "관능미", "화려함"],
+        "notes": [("Lotus", "연꽃"), ("Jasmine", "재스민"), ("Soft musk", "부드러운 머스크")],
+        "mood": ["우아함", "관능미", "화려함", "섬세함"],
         "still": "still-tiye.jpg",
     },
 }
@@ -136,7 +139,7 @@ def scent_page(k):
   <section class="hero" aria-labelledby="name">
     <div class="hero__media"><img src="../assets/detail/{k}-pov.webp" alt="두 손 위에 담긴 {s['colour']} {n} 고체 향수 조각" width="1200" height="1500" fetchpriority="high"></div>
     <div class="hero__info">
-      <p class="t-ui is-muted">Solid perfume · {s['kr']}</p>
+      <p class="t-ui is-muted">Solid perfume · {s['kr']} · {s['sub']}</p>
       <h1 class="hero__name t-display" id="name">{n}</h1>
       <p class="hero__line t-lead kr">{e(s['line'])}</p>
       <div class="hero__facts t-title">
@@ -235,15 +238,15 @@ def scent_page(k):
 
 def unknown_page():
     cards = "\n    ".join(card(o, f"detail/{o}-pov.webp", f"{SCENTS[o]['name']} 조각을 두 손에 담은 모습") for o in ORDER)
-    return head("UNKNOWN — IGOBE", "아직 이름이 없는 하나. 곧 공개됩니다.", "unknown") + f"""
+    return head("UNKNOWN — IGOBE", "UNKNOWN, The Forgotten Secret. 이름과 정체가 지워진 봉인된 존재.", "unknown") + f"""
 <main>
   <section class="sealed" aria-labelledby="name">
     <div class="sealed__media"><img src="../assets/detail/unknown.webp" alt="갈라진 흙 사이에 묻힌 UNKNOWN 케이스" width="846" height="1080" fetchpriority="high"></div>
     <div class="sealed__text" data-in>
-      <p class="t-ui is-muted">Unreleased</p>
+      <p class="t-ui is-muted">Unreleased · The Forgotten Secret</p>
       <h1 class="t-display" id="name">UNKNOWN</h1>
-      <p class="t-lead kr">아직 이름이 없는 하나.</p>
-      <p class="t-body-lg kr">네 번째 향은 아직 붕대에 싸여 있습니다. 이름과 향은 곧 공개됩니다.</p>
+      <p class="t-lead kr">이름과 정체가 지워진, 봉인된 존재.</p>
+      <p class="t-body-lg kr">네 번째 향은 아직 붕대에 싸여 있습니다. 인센스와 파촐리, 머스크의 서늘하고 어두운 향으로 준비하고 있습니다.</p>
     </div>
   </section>
 
