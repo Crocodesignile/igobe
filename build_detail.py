@@ -81,7 +81,7 @@ def head(title, desc, current):
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../detail.css?v=6">
+<link rel="stylesheet" href="../detail.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body{' class="has-buybar"' if current in SCENTS else ''}>
@@ -174,7 +174,7 @@ def scent_page(k):
         <h2 class="t-h1 kr">{s['kr']}에게서 태어난 향</h2>
         {story}
       </div>
-      <div class="story__media" data-in><img src="../assets/{s['still']}" alt="브랜드 영상 속 {n} 장면" loading="lazy"></div>
+      <div class="story__media" data-in><img src="../assets/detail/{k}-model.webp" alt="{n} 피라미드 패키지를 든 모델" loading="lazy" width="1200" height="1600"></div>
     </div>
   </section>
 

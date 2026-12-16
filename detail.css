@@ -157,7 +157,7 @@ body {
 /* story */
 .story__text { display: flex; flex-direction: column; gap: 28px; max-width: 560px; }
 .story__text p.t-body-lg { color: var(--ink-64); text-wrap: pretty; }
-.story__media { aspect-ratio: 1; overflow: hidden; background: var(--ink-08); }
+.story__media { aspect-ratio: 3 / 4; width: min(100%, 64vh); justify-self: end; overflow: hidden; background: var(--ink-08); }
 .story__media img { width: 100%; height: 100%; object-fit: cover; }
 
 /* notes: the scent drawn as the pyramid it comes in — top note at the apex, base note at the foot */
@@ -321,7 +321,7 @@ body {
   .sec { padding: 64px var(--pad-x); }
   .sec__label { margin-bottom: 28px; }
   .split, .notes { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
-  .story__media { order: -1; }
+  .story__media { order: -1; width: 100%; }
   .notes__intro { padding-bottom: 0; }
   .tier { min-height: 92px; padding-inline: 10%; }
   /* narrower screen, flatter pyramid so the top note still fits: 60 / 80 / 100 % */
