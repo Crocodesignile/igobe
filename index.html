@@ -357,6 +357,7 @@
   .sfoot__nav a { display: inline-flex; align-items: center; min-height: 36px; transition: color .3s ease; }
   .sfoot__base { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: clamp(32px, 3.5vw, 48px); padding-top: 8px; border-top: 1px solid var(--ink-24); color: var(--ink-64); }
   .sfoot__base a { display: inline-flex; align-items: center; min-height: 44px; }
+  .sfoot__note { margin: 4px 0 0; max-width: 60ch; color: var(--ink-64); text-wrap: pretty; }
   @media (hover: hover) and (pointer: fine) { .sfoot a:hover { color: var(--ink-64); } .sfoot__base a:hover { color: var(--fg); } }
   @media (max-width: 767px) {
     .sfoot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
@@ -820,6 +821,7 @@
     <span>© 2026 IGOBE</span>
     <a href="#top">맨 위로</a>
   </div>
+  <p class="sfoot__note t-small kr">IGOBE는 실제로 판매하는 브랜드가 아닙니다. 학생이 졸업 작품으로 만든 가상의 브랜드입니다.</p>
 </footer>
 </main>
 

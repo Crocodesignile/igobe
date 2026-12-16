@@ -22,7 +22,7 @@ SCENTS = {
         "price": "₩68,000",
         "colour": "노란빛",
         "story": [  # TEMP
-            "하트셉수트는 스스로 파라오의 자리에 오른 여왕입니다. 파라오의 왕관과 수염을 갖추고 이십 년 넘게 이집트를 다스렸습니다.",
+            "하트셉수트는 스스로 파라오의 자리에 오른 여왕입니다. 파라오의 왕관과 수염을 갖추고 20년 넘게 이집트를 다스렸습니다.",
             "HATSHÉ는 신전의 질서와 고요한 권위를 세이지의 마른 풀 내음, 시더우드와 베티버의 단단한 나무 향으로 옮겼습니다. 화려하게 퍼지기보다, 가까이 다가와야 알 수 있는 향입니다.",
         ],
         "notes": [("Sage", "세이지"), ("Cedarwood", "시더우드"), ("Vetiver", "베티버")],
@@ -81,7 +81,7 @@ def head(title, desc, current):
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../detail.css?v=8">
+<link rel="stylesheet" href="../detail.css?v=9">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body{' class="has-buybar"' if current in SCENTS else ''}>
@@ -118,6 +118,7 @@ def foot():
     <span>© 2026 IGOBE</span>
     <a href="#">맨 위로</a>
   </div>
+  <p class="sfoot__note t-small kr">IGOBE는 실제로 판매하는 브랜드가 아닙니다. 학생이 졸업 작품으로 만든 가상의 브랜드입니다.</p>
 </footer>
 <p class="toast t-ui" role="status" aria-live="polite"></p>
 <script src="../detail.js" defer></script>
@@ -285,9 +286,9 @@ FACES = {
         "facts": [("시대", "기원전 15세기, 제18왕조"), ("자리", "파라오"), ("상징", "태양, 신전, 오벨리스크")],
         "hero": "hatshe-throne",
         "chapters": [
-            ("인물", "이십 년 넘게 이집트를 다스린 여왕", "hatshe-story", "어두운 신전의 돌 왕좌에 앉은 HATSHÉ 모델", [
+            ("인물", "20년 넘게 이집트를 다스린 여왕", "hatshe-story", "어두운 신전의 돌 왕좌에 앉은 HATSHÉ 모델", [
                 "하트셉수트는 투트모세 1세의 딸입니다. 어린 왕을 대신해 나라를 맡았다가, 몇 해 뒤 스스로 파라오가 되었습니다.",
-                "파라오의 왕관과 수염을 갖춘 모습으로 기록되었고, 이십 년 넘게 이집트를 다스렸습니다.",
+                "파라오의 왕관과 수염을 갖춘 모습으로 기록되었고, 20년 넘게 이집트를 다스렸습니다.",
             ]),
             ("장면", "전쟁보다 건축과 교역을 남겼습니다", "hatshe-stairs", "기둥 사이로 햇빛이 쏟아지는 신전 계단에 선 HATSHÉ 모델", [
                 "절벽 아래에 층층이 올린 신전을 짓고, 카르나크에 오벨리스크를 세웠습니다.",
