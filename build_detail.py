@@ -81,7 +81,7 @@ def head(title, desc, current):
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../detail.css?v=7">
+<link rel="stylesheet" href="../detail.css?v=8">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body{' class="has-buybar"' if current in SCENTS else ''}>
@@ -276,10 +276,136 @@ def unknown_page():
 """ + foot()
 
 
+# ---------- the people behind the scents: <scent>/story/ ----------
+# Each page: who the person was, the scene the photographs stage, and how that became the scent.
+FACES = {
+    "hatshe": {
+        "role": "스스로 파라오가 된 여왕",
+        "lead": "하트셉수트는 왕의 딸로 태어나, 스스로 파라오의 자리에 올랐습니다.",
+        "facts": [("시대", "기원전 15세기, 제18왕조"), ("자리", "파라오"), ("상징", "태양, 신전, 오벨리스크")],
+        "hero": "hatshe-throne",
+        "chapters": [
+            ("인물", "이십 년 넘게 이집트를 다스린 여왕", "hatshe-story", "어두운 신전의 돌 왕좌에 앉은 HATSHÉ 모델", [
+                "하트셉수트는 투트모세 1세의 딸입니다. 어린 왕을 대신해 나라를 맡았다가, 몇 해 뒤 스스로 파라오가 되었습니다.",
+                "파라오의 왕관과 수염을 갖춘 모습으로 기록되었고, 이십 년 넘게 이집트를 다스렸습니다.",
+            ]),
+            ("장면", "전쟁보다 건축과 교역을 남겼습니다", "hatshe-stairs", "기둥 사이로 햇빛이 쏟아지는 신전 계단에 선 HATSHÉ 모델", [
+                "절벽 아래에 층층이 올린 신전을 짓고, 카르나크에 오벨리스크를 세웠습니다.",
+                "먼 나라 푼트로 배를 보내 향나무와 향료를 들여왔습니다. 사진 속 기둥과 계단, 곧게 떨어지는 빛은 그 신전의 질서를 옮긴 것입니다.",
+            ]),
+            ("향", "가까이 다가와야 알 수 있는 향", "hatshe-model", "노란 HATSHÉ 피라미드 패키지를 든 모델", [
+                "HATSHÉ는 그 고요한 권위를 향으로 옮겼습니다. 세이지의 마른 풀 내음으로 시작해, 시더우드와 베티버의 단단한 나무 향으로 남습니다.",
+            ]),
+        ],
+        "gallery": [("hatshe-rim", "해 질 녘 해를 등지고 선 HATSHÉ 모델의 옆모습")],
+    },
+    "akhen": {
+        "role": "태양만을 섬긴 파라오",
+        "lead": "아케나텐은 수많은 신 대신 태양 하나만을 바라본 파라오입니다.",
+        "facts": [("시대", "기원전 14세기, 제18왕조"), ("자리", "파라오"), ("상징", "태양 원반 아텐")],
+        "hero": "akhen-story",
+        "chapters": [
+            ("인물", "이름까지 바꾼 왕", "akhen-close", "모래바람 속에서 해를 등진 AKHEN 모델의 얼굴", [
+                "아케나텐은 아멘호테프 3세와 왕비 티예의 아들입니다. 처음 이름은 아멘호테프 4세였습니다.",
+                "왕이 된 뒤 태양 원반 아텐만을 섬기기로 하고, 이름을 '아텐에게 이로운 자'라는 뜻의 아케나텐으로 바꿨습니다.",
+            ]),
+            ("장면", "빈 땅에 세운 태양의 도시", "akhen-story", "해를 등지고 모래 언덕에 앉은 AKHEN 모델", [
+                "아무것도 없던 사막에 새 수도 아케타텐을 세웠습니다. 신전에는 지붕을 두지 않아 햇빛이 그대로 들어왔습니다.",
+                "그림과 조각의 양식도 바뀌었습니다. 사진 속 인물이 늘 해를 등지고 있는 것은 그 때문입니다.",
+            ]),
+            ("향", "빛으로 시작해 온기로 남는 향", "akhen-model", "모래 위에 누워 산호빛 AKHEN 피라미드 패키지를 든 모델", [
+                "AKHEN은 태양의 빛과 열기를 향으로 옮겼습니다. 시트러스의 밝은 첫 향으로 시작해, 사프란과 앰버의 온기로 오래 남습니다.",
+            ]),
+        ],
+        "gallery": [],
+    },
+    "tiye": {
+        "role": "왕들이 편지를 보낸 왕비",
+        "lead": "티예는 왕족이 아닌 집안에서 태어나, 가장 큰 영향력을 가진 왕비가 되었습니다.",
+        "facts": [("시대", "기원전 14세기, 제18왕조"), ("자리", "아멘호테프 3세의 왕비"), ("상징", "달빛, 연꽃, 호수")],
+        "hero": "tiye-story",
+        "chapters": [
+            ("인물", "왕의 곁에서 나라를 움직인 사람", "tiye-pool", "푸른 저녁 연꽃 연못가에 선 TIYE 모델", [
+                "티예는 아멘호테프 3세의 왕비이자 아케나텐의 어머니입니다. 왕족 출신이 아니었지만, 왕의 기록마다 이름이 함께 새겨졌습니다.",
+                "이웃 나라의 왕이 티예에게 직접 편지를 보낼 만큼, 나라 안팎의 일에 깊이 관여했습니다.",
+            ]),
+            ("장면", "왕비를 위해 만든 호수", "tiye-story", "해 진 뒤 연못가에 앉은 TIYE 모델", [
+                "아멘호테프 3세는 티예를 위해 큰 호수를 만들고, 그 일을 돌에 새겨 남겼습니다.",
+                "사진 속 저녁의 연못과 연꽃은 그 호수에서 가져온 장면입니다. 해가 진 뒤의 푸른 빛으로 달의 시간을 담았습니다.",
+            ]),
+            ("향", "꽃에서 머스크로 이어지는 향", "tiye-model", "청록색 TIYE 피라미드 패키지를 든 모델", [
+                "TIYE는 달빛이 내려앉은 왕비의 정원을 향으로 옮겼습니다. 연꽃과 재스민의 꽃 향에서 부드러운 머스크로 이어집니다.",
+            ]),
+        ],
+        "gallery": [],
+    },
+}
+
+
+def face_page(k):
+    s, f = SCENTS[k], FACES[k]
+    n = s["name"]
+    facts = "".join(f'<div class="fact"><span class="is-demoted">{a}</span><span>{b}</span></div>' for a, b in f["facts"])
+    facts += f'<div class="fact"><span class="is-demoted">향</span><span>{n} · {e(s["line"].split(".")[0])}</span></div>'
+    chapters = ""
+    for i, (label, title, img, alt, paras) in enumerate(f["chapters"]):
+        body = "".join(f'<p class="t-body-lg kr">{e(p)}</p>' for p in paras)
+        chapters += f"""
+  <section class="sec" aria-labelledby="c{i}">
+    <p class="sec__label t-ui" id="c{i}">{i + 1:02d} · {label}</p>
+    <div class="split{' split--flip' if i % 2 else ''}">
+      <div class="story__text" data-in>
+        <h2 class="t-h1 kr">{e(title)}</h2>
+        {body}
+      </div>
+      <div class="story__media" data-in><img src="../assets/detail/{img}.webp" alt="{e(alt)}" loading="lazy" width="1200" height="1600"></div>
+    </div>
+  </section>
+"""
+    gallery = ""
+    if f["gallery"]:
+        figs = "".join(f'<div class="wide__media" data-in><img src="../assets/detail/{g}.webp" alt="{e(a)}" loading="lazy" width="1200" height="1600"></div>' for g, a in f["gallery"])
+        gallery = f'\n  <section class="sec sec--wide" aria-label="사진">{figs}</section>\n'
+    others = "\n    ".join(
+        f"""<a class="card" href="../{o}/story/" data-in>
+      <div class="card__media"><img src="../assets/detail/{FACES[o]['hero']}.webp" alt="{SCENTS[o]['name']} 모델" loading="lazy"></div>
+      <div class="card__meta t-title"><span>{SCENTS[o]['name']}</span><span class="kr is-demoted">{SCENTS[o]['kr']}</span></div>
+    </a>"""
+        for o in ORDER if o != k
+    )
+    page = head(f"{s['kr']} — IGOBE", f"{s['kr']}, {f['role']}. {n} 향의 모티브가 된 인물.", "face-" + k) + f"""
+<main>
+  <section class="hero" aria-labelledby="name">
+    <div class="hero__media"><img src="../assets/detail/{f['hero']}.webp" alt="{n} 모델" width="1200" height="1600" fetchpriority="high"></div>
+    <div class="hero__info">
+      <p class="t-ui is-muted">인물 · {s['sub']}</p>
+      <h1 class="hero__name t-display kr" id="name">{s['kr']}</h1>
+      <p class="hero__line t-lead kr">{e(f['lead'])}</p>
+      <div class="hero__facts t-title">{facts}</div>
+      <div class="hero__actions hero__actions--keep"><a class="btn t-ui" href="../{k}/">{n} 향 보기</a></div>
+    </div>
+  </section>
+{chapters}{gallery}
+  <section class="sec" aria-labelledby="more">
+    <p class="sec__label t-ui" id="more">다른 인물</p>
+    <div class="others others--two">
+    {others}
+    </div>
+  </section>
+</main>
+""" + foot()
+    # these pages sit one folder deeper than the scent pages
+    return page.replace('="../', '="../../')
+
+
 for k in ORDER:
     out = ROOT / k / "index.html"
     out.parent.mkdir(exist_ok=True)
     out.write_text(scent_page(k))
+    print(out)
+    out = ROOT / k / "story" / "index.html"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(face_page(k))
     print(out)
 out = ROOT / "unknown" / "index.html"
 out.parent.mkdir(exist_ok=True)

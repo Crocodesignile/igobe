@@ -160,6 +160,17 @@ body {
 .story__media { aspect-ratio: 3 / 4; width: min(100%, 64vh); justify-self: end; overflow: hidden; background: var(--ink-08); }
 .story__media img { width: 100%; height: 100%; object-fit: cover; }
 
+/* people pages (<scent>/story/): chapters alternate sides, one wide photograph, two other people */
+.hero__name.kr { font-size: clamp(48px, 6.6vw, 112px); letter-spacing: -.06em; line-height: 1; margin-left: -.03em; }
+.split--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.split--flip .story__text { order: 2; justify-self: end; }
+.split--flip .story__media { justify-self: start; }
+.sec--wide { display: flex; justify-content: center; }
+.wide__media { aspect-ratio: 3 / 4; width: min(100%, 86vh); overflow: hidden; background: var(--ink-08); }
+.wide__media img { width: 100%; height: 100%; object-fit: cover; }
+.others--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 960px; }
+.others--two .card__media { aspect-ratio: 3 / 4; }
+
 /* notes: the scent drawn as the pyramid it comes in — top note at the apex, base note at the foot */
 .notes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gap); align-items: end; }
 .notes__intro { display: flex; flex-direction: column; gap: 20px; max-width: 420px; padding-bottom: 8px; }
@@ -317,6 +328,9 @@ body {
   .hero__media { margin-inline: calc(var(--pad-x) * -1); }
   .hero__info { position: static; min-height: 0; padding-top: 28px; }
   .hero__actions .btn { display: none; }
+  .hero__actions--keep .btn { display: inline-flex; }
+  .split--flip { grid-template-columns: minmax(0, 1fr); }
+  .split--flip .story__text { order: 0; justify-self: start; }
 
   .sec { padding: 64px var(--pad-x); }
   .sec__label { margin-bottom: 28px; }
