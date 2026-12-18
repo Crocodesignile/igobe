@@ -343,27 +343,28 @@
     position: relative;
     background: #2a2520;
     color: var(--fg);
-    padding: clamp(40px, 4.5vw, 64px) var(--pad-x) var(--pad-y);
+    padding: clamp(28px, 3vw, 44px) var(--pad-x) clamp(16px, 1.6vw, 24px);
   }
   .sfoot :focus-visible { outline-color: currentColor; }
   /* the jackal symbol, filled with the footer's text colour */
-  .sfoot__mark { width: clamp(112px, 11vw, 160px); aspect-ratio: 922 / 523; margin: 0 0 clamp(24px, 2.6vw, 36px) -.5%; background: currentColor; -webkit-mask: url("assets/symbol-jackal.webp") center / contain no-repeat; mask: url("assets/symbol-jackal.webp") center / contain no-repeat; }
-  .sfoot__grid { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: start; }
-  .sfoot__lede { grid-column: 1 / 9; margin: 0; max-width: 420px; font-size: clamp(18px, 2vw, 24px); line-height: 1.45; letter-spacing: -.03em; }
+  .sfoot__mark { width: clamp(72px, 6.5vw, 96px); aspect-ratio: 922 / 523; margin: 0 0 clamp(14px, 1.4vw, 20px) -.5%; background: currentColor; -webkit-mask: url("assets/symbol-jackal.webp") center / contain no-repeat; mask: url("assets/symbol-jackal.webp") center / contain no-repeat; }
+  .sfoot__grid { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; align-items: start; }
+  .sfoot__lede { grid-column: 1 / 9; margin: 0; max-width: 420px; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.5; letter-spacing: -.02em; }
   .sfoot__nav { display: flex; flex-direction: column; align-items: flex-start; }
   .sfoot__nav:nth-of-type(1) { grid-column: 11 / 14; }
   .sfoot__nav:nth-of-type(2) { grid-column: 14 / 17; }
-  .sfoot__label { margin: 0 0 8px; color: var(--ink-64); }
-  .sfoot__nav a { display: inline-flex; align-items: center; min-height: 36px; transition: color .3s ease; }
-  .sfoot__base { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: clamp(32px, 3.5vw, 48px); padding-top: 8px; border-top: 1px solid var(--ink-24); color: var(--ink-64); }
-  .sfoot__base a { display: inline-flex; align-items: center; min-height: 44px; }
-  .sfoot__note { margin: 4px 0 0; max-width: 60ch; color: var(--ink-64); text-wrap: pretty; }
+  .sfoot__label { margin: 0 0 4px; color: var(--ink-64); }
+  .sfoot__nav a { display: inline-flex; align-items: center; min-height: 28px; transition: color .3s ease; }
+  .sfoot__base { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: clamp(20px, 2vw, 28px); padding-top: 4px; border-top: 1px solid var(--ink-24); color: var(--ink-64); }
+  .sfoot__base a { display: inline-flex; align-items: center; min-height: 36px; }
+  .sfoot__note { margin: 0; max-width: 60ch; color: var(--ink-64); text-wrap: pretty; }
   @media (hover: hover) and (pointer: fine) { .sfoot a:hover { color: var(--ink-64); } .sfoot__base a:hover { color: var(--fg); } }
   @media (max-width: 767px) {
     .sfoot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
     .sfoot__lede { grid-column: 1 / -1; }
     .sfoot__nav:nth-of-type(1), .sfoot__nav:nth-of-type(2) { grid-column: auto; }
     .sfoot__nav a { min-height: 44px; }
+    .sfoot__base a { min-height: 44px; }
   }
 
   /* finds: three cases lie buried side by side, the middle one set lower; on hover (or once in view on touch)
