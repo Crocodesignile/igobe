@@ -201,7 +201,8 @@
     max-width: var(--measure-h1);
     padding-top: calc(var(--brand-min-h) + var(--pad-y));
   }
-  .specs { grid-area: 2 / 2; justify-self: end; width: min(100%, 480px); }
+  .specs { grid-area: 2 / 2; justify-self: end; width: min(100%, 560px); }
+  .specs .specs__row { font-size: clamp(16px, 1.4vw, 21px); padding: 14px 0; }
 
   .shop { padding: calc(var(--pad-y) * 4) var(--pad-x); }
   .shop__head {
@@ -426,6 +427,42 @@
   }
   @media (prefers-reduced-motion: reduce) { .dig, .dig__name { transition-duration: .01s; transition-delay: 0s; } }
   /* faces: one portrait per scent, on the shop's 16 columns: two small on the left, one large on the right */
+  /* the three package colours, used as a small pyramid mark beside each scent name */
+  :root { --c-hatshe: #d9cc6e; --c-akhen: #e58f80; --c-tiye: #4f9c8e; }
+  .tri { display: inline-block; width: .62em; height: .56em; margin-right: .45em; background: var(--c); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .muse__name .tri { width: .5em; height: .45em; margin-right: .3em; }
+
+  /* touch: how the perfume is used, between finding it and meeting the people behind it */
+  .touch { margin-bottom: clamp(120px, 16vw, 240px); }
+  .touch__head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); column-gap: 24px; align-items: end; margin-bottom: 64px; }
+  .touch__title { margin-left: -.04em; --in-y: 24px; --in-blur: 14px; }
+  .touch__lede { text-wrap: pretty; }
+  .touch__steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 48px; margin: 0; padding: 0; list-style: none; }
+  .touch__step { --in-y: 40px; --in-blur: 12px; }
+  .touch__media { aspect-ratio: 4 / 5; overflow: hidden; background: var(--ink-08); }
+  .touch__media img { width: 100%; height: 100%; object-fit: cover; }
+  .touch__meta { display: flex; gap: 16px; align-items: baseline; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ink-24); }
+  .touch__n { color: var(--ink-64); font-variant-numeric: tabular-nums; }
+  .touch__step h3 { margin: 0; font-weight: 400; }
+  .touch__step p { margin: 6px 0 0; color: var(--ink-64); max-width: 30ch; text-wrap: pretty; }
+
+  /* unknown: the fourth scent, announced before the shop */
+  .soon { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: 24px; align-items: end; margin-bottom: clamp(120px, 16vw, 240px); }
+  .soon__copy { grid-column: 1 / 8; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 8px; }
+  .soon__title { margin: 0 0 0 -.04em; font-size: min(var(--fs-display), 9.4vw); }
+  .soon__copy p { margin: 0; max-width: 26ch; text-wrap: pretty; }
+  .soon__media { grid-column: 10 / 17; aspect-ratio: 1; overflow: hidden; background: var(--ink-08); }
+  .soon__media img { width: 100%; height: 100%; object-fit: cover; transition: scale .7s var(--ease-expo); }
+  @media (hover: hover) and (pointer: fine) { .soon:hover .soon__media img { scale: 1.03; } }
+  @media (max-width: 767px) {
+    .touch__head { grid-template-columns: minmax(0, 1fr); row-gap: 24px; margin-bottom: 40px; }
+    .touch__steps { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+    .soon { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+    .soon__title { font-size: var(--fs-display); }
+    .soon__copy, .soon__media { grid-column: auto; }
+    .soon__media { order: -1; }
+  }
+
   .faces { margin-bottom: clamp(120px, 16vw, 240px); }
   .faces__head {
     display: grid;
@@ -674,7 +711,7 @@
           <img class="dig__found" src="assets/detail/tiye-pyr-found.webp" alt="" loading="lazy" width="1200" height="1500">
           <span class="dig__name" aria-hidden="true">TIYE</span>
         </div>
-        <div class="card__meta t-title"><span>TIYE</span><span class="kr is-demoted">티예</span></div>
+        <div class="card__meta t-title"><span><i class="tri" style="--c:var(--c-tiye)" aria-hidden="true"></i>TIYE</span><span class="kr is-demoted">티예</span></div>
       </a>
       <a class="find card" href="hatshe/" data-reveal style="--i:3; --cx:62%; --cy:50%">
         <div class="card__media dig">
@@ -682,7 +719,7 @@
           <img class="dig__found" src="assets/detail/hatshe-pyr-found.webp" alt="" loading="lazy" width="1200" height="1500">
           <span class="dig__name" aria-hidden="true">HATSHÉ</span>
         </div>
-        <div class="card__meta t-title"><span>HATSHÉ</span><span class="kr is-demoted">하트셉수트</span></div>
+        <div class="card__meta t-title"><span><i class="tri" style="--c:var(--c-hatshe)" aria-hidden="true"></i>HATSHÉ</span><span class="kr is-demoted">하트셉수트</span></div>
       </a>
       <a class="find card" href="akhen/" data-reveal style="--i:4; --cx:51%; --cy:48%">
         <div class="card__media dig">
@@ -690,9 +727,29 @@
           <img class="dig__found" src="assets/detail/akhen-pyr-found.webp" alt="" loading="lazy" width="1200" height="1500">
           <span class="dig__name" aria-hidden="true">AKHEN</span>
         </div>
-        <div class="card__meta t-title"><span>AKHEN</span><span class="kr is-demoted">아케나텐</span></div>
+        <div class="card__meta t-title"><span><i class="tri" style="--c:var(--c-akhen)" aria-hidden="true"></i>AKHEN</span><span class="kr is-demoted">아케나텐</span></div>
       </a>
       </div>
+    </div>
+    <div class="touch">
+      <div class="touch__head">
+        <h2 class="touch__title t-display" data-reveal style="--i:0">Touch</h2>
+        <p class="touch__lede t-body-lg kr" data-reveal style="--i:1">보기만 하지 말고, 쥐어&nbsp;보세요.<br>고체 향수는 체온에 닿아야&nbsp;깨어납니다.</p>
+      </div>
+      <ol class="touch__steps">
+        <li class="touch__step" data-reveal style="--i:0">
+          <div class="touch__media"><img src="assets/detail/akhen-case.webp" alt="모래 위에 열린 코랄색 케이스와 그 안에 담긴 AKHEN 조각" loading="lazy" width="1200" height="1500"></div>
+          <div class="touch__meta"><span class="touch__n t-body-lg">01</span><div><h3 class="t-body-lg kr">꺼내기</h3><p class="t-title kr">케이스를 열고 조각 하나를 꺼냅니다.</p></div></div>
+        </li>
+        <li class="touch__step" data-reveal style="--i:1">
+          <div class="touch__media"><img src="assets/detail/hatshe-pov.webp" alt="두 손에 담은 노란 HATSHÉ 조각" loading="lazy" width="1200" height="1500"></div>
+          <div class="touch__meta"><span class="touch__n t-body-lg">02</span><div><h3 class="t-body-lg kr">데우기</h3><p class="t-title kr">손끝으로 몇 초간 쥐어 체온을 전합니다.</p></div></div>
+        </li>
+        <li class="touch__step" data-reveal style="--i:2">
+          <div class="touch__media"><img src="assets/detail/tiye-hand.webp" alt="손바닥 위에 올린 청록빛 TIYE 조각" loading="lazy" width="1200" height="1500"></div>
+          <div class="touch__meta"><span class="touch__n t-body-lg">03</span><div><h3 class="t-body-lg kr">바르기</h3><p class="t-title kr">손목이나 귀 뒤처럼 맥박이 뛰는 곳에 가볍게 문지릅니다.</p></div></div>
+        </li>
+      </ol>
     </div>
     <div class="faces">
       <div class="faces__head">
@@ -701,7 +758,7 @@
       </div>
       <div class="muse">
         <a class="muse__head" href="akhen/story/" data-reveal style="--i:0">
-          <h3 class="muse__name t-h1">AKHEN <span class="kr t-title is-demoted">아케나텐</span></h3>
+          <h3 class="muse__name t-h1"><i class="tri" style="--c:var(--c-akhen)" aria-hidden="true"></i>AKHEN <span class="kr t-title is-demoted">아케나텐</span></h3>
           <p class="t-body kr is-demoted">태양만을 섬긴 파라오</p>
         </a>
         <div class="faces__row">
@@ -727,7 +784,7 @@
       </div>
       <div class="muse">
         <a class="muse__head" href="tiye/story/" data-reveal style="--i:0">
-          <h3 class="muse__name t-h1">TIYE <span class="kr t-title is-demoted">티예</span></h3>
+          <h3 class="muse__name t-h1"><i class="tri" style="--c:var(--c-tiye)" aria-hidden="true"></i>TIYE <span class="kr t-title is-demoted">티예</span></h3>
           <p class="t-body kr is-demoted">왕들이 편지를 보낸 왕비</p>
         </a>
         <div class="faces__row">
@@ -765,7 +822,7 @@
       </div>
       <div class="muse">
         <a class="muse__head" href="hatshe/story/" data-reveal style="--i:0">
-          <h3 class="muse__name t-h1">HATSHÉ <span class="kr t-title is-demoted">하트셉수트</span></h3>
+          <h3 class="muse__name t-h1"><i class="tri" style="--c:var(--c-hatshe)" aria-hidden="true"></i>HATSHÉ <span class="kr t-title is-demoted">하트셉수트</span></h3>
           <p class="t-body kr is-demoted">스스로 파라오가 된 여왕</p>
         </a>
         <div class="faces__row">
@@ -802,6 +859,14 @@
         </div>
       </div>
     </div>
+    <a class="soon" href="unknown/">
+      <div class="soon__copy">
+        <h2 class="soon__title t-display" data-reveal style="--i:0">Unknown</h2>
+        <p class="t-body-lg kr" data-reveal style="--i:1">네 번째 향은 아직 붕대에 싸여&nbsp;있습니다.<br>이름과 정체가 지워진, 봉인된&nbsp;존재.</p>
+        <span class="t-title is-demoted" data-reveal style="--i:2">Soon</span>
+      </div>
+      <div class="soon__media" data-reveal style="--i:1"><img src="assets/g4.jpg" alt="갈라진 흙 사이에 묻힌 UNKNOWN 케이스" loading="lazy" width="1242" height="1242"></div>
+    </a>
     <div class="shop__head">
       <h2 class="shop__title t-display" data-reveal style="--i:0">Shop</h2>
       <p class="shop__lede t-body-lg kr" data-reveal style="--i:1">IGOBE의 향을 만나&nbsp;보세요.<br>세 가지 향과 케이스를&nbsp;준비했습니다.</p>
@@ -809,17 +874,17 @@
     <div class="shop__grid">
       <a class="card" data-slot="a1" href="hatshe/" data-reveal style="--i:2">
         <div class="card__media is-tall"><img src="assets/still-hatshe.jpg" alt="모래 위에 놓인 노란 HATSHÉ 피라미드와 몸을 숙인 모델" loading="lazy" width="1080" height="1296"></div>
-        <div class="card__meta t-title"><span>HATSHÉ</span><span>₩68,000</span></div>
+        <div class="card__meta t-title"><span><i class="tri" style="--c:var(--c-hatshe)" aria-hidden="true"></i>HATSHÉ</span><span>₩68,000</span></div>
         <p class="t-small is-demoted">Solid perfume, 8 g</p>
       </a>
       <a class="card" data-slot="a2" href="akhen/" data-reveal style="--i:3">
         <div class="card__media"><img src="assets/still-akhen.jpg" alt="모델이 카메라 쪽으로 내민 AKHEN 모래시계 케이스" loading="lazy" width="1080" height="1080"></div>
-        <div class="card__meta t-title"><span>AKHEN</span><span>₩68,000</span></div>
+        <div class="card__meta t-title"><span><i class="tri" style="--c:var(--c-akhen)" aria-hidden="true"></i>AKHEN</span><span>₩68,000</span></div>
         <p class="t-small is-demoted">Solid perfume, 8 g</p>
       </a>
       <a class="card" data-slot="a3" href="tiye/" data-reveal style="--i:4">
         <div class="card__media"><img src="assets/still-tiye.jpg" alt="손바닥 위에 올린 청록색 TIYE 피라미드" loading="lazy" width="1080" height="1080"></div>
-        <div class="card__meta t-title"><span>TIYE</span><span>₩68,000</span></div>
+        <div class="card__meta t-title"><span><i class="tri" style="--c:var(--c-tiye)" aria-hidden="true"></i>TIYE</span><span>₩68,000</span></div>
         <p class="t-small is-demoted">Solid perfume, 8 g</p>
       </a>
       <a class="card" data-slot="b1" href="#shop" data-reveal style="--i:0">

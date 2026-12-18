@@ -189,10 +189,11 @@ body {
   padding: 16px 12%;
   clip-path: polygon(var(--inset) 0, calc(100% - var(--inset)) 0, 100% 100%, 0 100%);
 }
-/* one slope through all three tiers: bottom widths 44 / 72 / 100 %, each tier's top = the bottom of the one above */
-.tier--top  { --w: 44%; --inset: 31.8%; padding-top: 28px; background: var(--ink-14); }
-.tier--mid  { --w: 72%; --inset: 19.4%; background: var(--ink-08); }
-.tier--base { --w: 100%; --inset: 14%; background: var(--ink-04); }
+/* one slope from a pointed apex through all three tiers. The top tier is 1.3 tiers tall so its note fits under the point:
+   depths 1.3 / 2.3 / 3.3 give bottom widths 39.4 / 69.7 / 100 %, each tier's top = the bottom of the one above */
+.tier--top  { --w: 39.4%; --inset: 50%; min-height: calc(clamp(96px, 11vw, 150px) * 1.3); justify-content: flex-end; padding: 0 0 18px; background: var(--ink-14); }
+.tier--mid  { --w: 69.7%; --inset: 21.7%; background: var(--ink-08); }
+.tier--base { --w: 100%; --inset: 15.15%; background: var(--ink-04); }
 .tier__label { color: var(--ink-48); }
 .notes__mood { margin-top: 28px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .chip { padding: 6px 14px; border: 1px solid var(--ink-24); border-radius: 999px; }
@@ -340,10 +341,10 @@ body {
   .story__media { order: -1; width: 100%; }
   .notes__intro { padding-bottom: 0; }
   .tier { min-height: 92px; padding-inline: 10%; }
-  /* narrower screen, flatter pyramid so the top note still fits: 60 / 80 / 100 % */
-  .tier--top { --w: 60%; --inset: 16.7%; padding-top: 20px; }
-  .tier--mid { --w: 80%; --inset: 12.5%; }
-  .tier--base { --inset: 10%; }
+  /* narrower screen: the top tier is two tiers tall so the note still fits under the point: 50 / 75 / 100 % */
+  .tier--top { --w: 50%; min-height: 184px; padding: 0 0 14px; }
+  .tier--mid { --w: 75%; --inset: 16.7%; }
+  .tier--base { --inset: 12.5%; }
 
   .object__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
   .object__a { grid-column: 1 / -1; }

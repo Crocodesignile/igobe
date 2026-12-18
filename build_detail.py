@@ -81,7 +81,7 @@ def head(title, desc, current):
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../detail.css?v=10">
+<link rel="stylesheet" href="../detail.css?v=11">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body{' class="has-buybar"' if current in SCENTS else ''}>
@@ -183,8 +183,8 @@ def scent_page(k):
     <p class="sec__label t-ui" id="notes">향의 구성</p>
     <div class="notes">
       <div class="notes__intro" data-in>
-        <h2 class="t-h1 kr">피라미드를 따라 내려가는 향</h2>
-        <p class="t-body-lg kr">처음 닿는 향은 꼭대기에서 가볍게 피어나고, 시간이 지날수록 아래층의 깊은 향이 드러납니다.</p>
+        <h2 class="t-h1 kr">시간에 따라 달라지는 향</h2>
+        <p class="t-body-lg kr">처음에는 꼭대기의 가벼운 향이 나고, 시간이 지날수록 아래의 깊은 향이 드러납니다.</p>
       </div>
       <div data-in>
         <div class="pyramid">
